@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="google" content="notranslate">
+<title>Vocal Pitch</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Vocal Pitch</h1>
+  <label class="bpm">BPM
+    <input id="bpm" type="number" min="40" max="240" value="120" inputmode="numeric">
+  </label>
+</header>
+
+<main>
+  <section class="empty" id="empty">
+    <p>Belum ada vocal.</p>
+    <p class="hint">Pilih file WAV atau MP3 yang sudah dipotong dan dirapikan di FL Studio, mulai dari bar 1.</p>
+    <label class="btn primary">Import vocal
+      <input id="file" type="file" accept="audio/*" hidden>
+    </label>
+  </section>
+
+  <section class="stage" id="stage" hidden>
+    <div class="fileinfo"><span id="fname"></span><span id="fdur"></span></div>
+    <div class="tools">
+      
+      <button class="chip" id="del" disabled>Hapus nada</button>
+      <span class="sp"></span>
+      <button class="chip" id="zo">−</button>
+      <button class="chip" id="zi">+</button>
+    </div>
+    <div class="tools2">
+      <label>Kekuatan <input id="amt" type="range" min="0" max="100" value="100"></label>
+      <label>Datar <input id="flat" type="range" min="0" max="100" value="0"></label>
+    </div>
+    <div class="tools2 actions">
+      <button class="chip" id="renderBtn">Render koreksi</button>
+      <button class="chip" id="exportBtn" disabled>Ekspor WAV</button>
+      <span id="renderStatus" class="hint-small" aria-live="polite"></span>
+    </div>
+    <div class="tools2 actions">
+      <label class="flat-target-label">Nada target
+        <select id="flatTarget" aria-label="Nada target untuk meratakan seluruh vokal"></select>
+      </label>
+      <button class="chip" id="flattenAllBtn">Datarin semua vokal</button>
+    </div>
+    <div class="tools2">
+      <select id="root" aria-label="Nada dasar"><option value="0">C</option><option value="1">C#</option><option value="2">D</option><option value="3">D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#</option><option value="7">G</option><option value="8">G#</option><option value="9">A</option><option value="10">A#</option><option value="11">B</option></select>
+      <select id="scale" aria-label="Scale"><option value="chrom">Kromatik</option><option value="maj">Mayor</option><option value="min">Minor</option></select>
+      <button class="chip" id="snapBtn">Snap</button>
+      <button class="chip" id="resetBtn">Reset</button>
+    </div>
+    <div class="tl" id="tl">
+      <div class="inner">
+        <div class="keys" id="keys"></div>
+        <div class="cv" id="cv">
+          <canvas id="wave"></canvas>
+          <canvas id="roll"></canvas>
+          <div class="playhead" id="playhead"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pos" id="pos">1 . 1</div>
+  </section>
+</main>
+
+<footer class="bar">
+  <button class="btn" id="stop" disabled>Stop</button>
+  <button class="btn primary" id="play" disabled>Play</button>
+  <label class="btn ghost">Ganti file
+    <input id="file2" type="file" accept="audio/*" hidden>
+  </label>
+</footer>
+
+<script src="audio-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
