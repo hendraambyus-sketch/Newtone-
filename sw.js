@@ -1,4 +1,4 @@
-const CACHE = 'vocal-pitch-v4';
+const CACHE = 'vocal-pitch-v5';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'audio-engine.js', 'pitch.js', 'manifest.json'];
 
 self.addEventListener('install', e => {
